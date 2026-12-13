@@ -21,7 +21,9 @@ jobs:
             newbase=$(printf '%s' "$base" | sed -E 's/^[0-9]+-//')
             [ "$newbase" = "$base" ] && continue
             new="$dir/$newbase"
-            if [ -e "$new" ]; then echo "skip: $new exists"; continue; fi
+            if [ -e "$new" ]; then
+              git rm -q "$new"
+            fi
             git mv "$f" "$new"
             changed=1
           done < <(git ls-files)
