@@ -90,7 +90,8 @@ footer{padding:18px 16px 44px;color:var(--muted);font-size:12.5px;border-top:1px
       if(state.q&&v.t.toLowerCase().indexOf(state.q.toLowerCase())<0)return false;
       return true;
     });
-    list.sort(function(a,b){return (b.date||"").localeCompare(a.date||"")});
+    list.forEach(function(v,i){v._i=i});
+    list.sort(function(a,b){return ((b.p||0)-(a.p||0))||((b.date||"").localeCompare(a.date||""))||(b._i-a._i)});
     var html="";
     list.forEach(function(v){
       var name=base(v.f);
