@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>مكتبة الفيديوهات</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#0f766e;--accent-soft:#e6f4f1}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--text:#e8eaed;--muted:#9aa0a6;--line:#262b33;--accent:#4fd1c5;--accent-soft:#12312e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto}
+header{padding:18px 16px 10px}
+h1{font-size:21px;margin:0 0 3px}
+.sub{margin:0;color:var(--muted);font-size:13.5px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+.search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:15px;outline:none}
+.search:focus{border-color:var(--accent)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab .c{opacity:.65;font-size:12px;margin-inline-start:4px}
+main{padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#000}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:9px}
+.ttl{font-size:15px;font-weight:600;margin:0;min-height:2.6em}
+.row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12.5px}
+.dl{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:12px;padding:11px;font-size:15px;font-weight:700;text-decoration:none}
+.dl:active{opacity:.75}
+.empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:15px}
+.secnote{margin:0 0 12px;color:var(--muted);font-size:13px}
+footer{padding:18px 16px 44px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-top:12px}
+@media (max-width:420px){.grid{grid-template-columns:1fr}.ttl{min-height:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>مكتبة الفيديوهات</h1>
+  <p class="sub">كل فيديو هنا ملف كامل تقدر تشغله جوه الصفحة وتنزّله على جهازك.</p>
+</header>
+<div class="bar">
+  <input class="search" id="q" type="search" placeholder="ابحث في عناوين الفيديوهات…" autocomplete="off">
+  <div class="tabs" id="tabs"></div>
+</div>
+<main>
+  <p class="secnote" id="secnote"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>مفيش فيديوهات هنا لسه.</div>
+</main>
+<footer>
+  <div>إجمالي الفيديوهات: <b id="total">0</b></div>
+  <div id="upd"></div>
+</footer>
+</div>
+<script>document.write('<script src="videos.js?v='+Date.now()+'"><\/script>');</script>
+<script>
+(function(){
+  var state={sec:"all",q:""};
+  var grid=document.getElementById("grid"),tabsEl=document.getElementById("tabs"),
+      q=document.getElementById("q"),empty=document.getElementById("empty"),
+      note=document.getElementById("secnote");
+  function pad(n){return n<10?"0"+n:""+n}
+  function dur(s){return Math.floor(s/60)+":"+pad(s%60)}
+  function base(p){return p.split("/").pop().replace(/\.mp4$/i,"")}
+  function count(id){return VIDEOS.filter(function(v){return v.s===id}).length}
+  function buildTabs(){
+    var html='<button class="tab on" data-sec="all">الكل <span class="c">'+VIDEOS.length+'</span></button>';
+    SECTIONS.forEach(function(s){
+      html+='<button class="tab" data-sec="'+s.id+'">'+s.name+' <span class="c">'+count(s.id)+'</span></button>';
+    });
+    tabsEl.innerHTML=html;
+    tabsEl.querySelectorAll(".tab").forEach(function(b){
+      b.addEventListener("click",function(){
+        state.sec=b.getAttribute("data-sec");
+        tabsEl.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+        b.classList.add("on");
+        render();
+      });
+    });
+  }
+  function render(){
+    var list=VIDEOS.filter(function(v){
+      if(state.sec!=="all"&&v.s!==state.sec)return false;
+      if(state.q&&v.t.toLowerCase().indexOf(state.q.toLowerCase())<0)return false;
+      return true;
+    });
+    list.forEach(function(v,i){v._i=i});
+    list.sort(function(a,b){return ((b.p||0)-(a.p||0))||((b.date||"").localeCompare(a.date||""))||(b._i-a._i)});
+    var html="";
+    list.forEach(function(v){
+      var name=base(v.f);
+      html+='<article class="card">'+
+        '<video src="'+v.f+'" controls preload="metadata" playsinline></video>'+
+        '<div class="body">'+
+        '<h2 class="ttl">'+v.t+'</h2>'+
+        '<div class="row"><span>'+dur(v.d)+'</span><span>'+(v.date||"")+'</span></div>'+
+        '<a class="dl" href="'+v.f+'" download="'+name+'.mp4">تنزيل الفيديو</a>'+
+        '</div></article>';
+    });
+    grid.innerHTML=html;
+    empty.hidden=list.length>0;
+    var s=null;
+    if(state.sec!=="all"){SECTIONS.forEach(function(x){if(x.id===state.sec)s=x})}
+    note.textContent=s?(s.note||""):"";
+    document.getElementById("total").textContent=VIDEOS.length;
+    document.getElementById("upd").textContent="آخر تحديث: "+(typeof LAST_UPDATE!=="undefined"?LAST_UPDATE:"");
+  }
+  q.addEventListener("input",function(){state.q=q.value.trim();render()});
+  buildTabs();render();
+})();
+</script>
+</body>
+</html>
