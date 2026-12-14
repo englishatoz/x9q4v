@@ -13,7 +13,6 @@ var VIDEOS = [
 {s:"new", p:1, t:"سورة الطلاق – الآية ٣ (كلمة كبيرة)", f:"videos/talaq3-bigword.mp4", d:20, date:"2026-12-14"},
 {s:"new", p:1, t:"سورة العنكبوت – الآية ٦٩ (مع الترجمة)", f:"videos/ankabut69-bilingual.mp4", d:18, date:"2026-12-14"},
 {s:"new", p:1, t:"سورة الضحى (شكل المصحف)", f:"videos/duha-mushaf.mp4", d:20, date:"2026-12-14"},
-{s:"new", p:1, t:"آل عمران – الآية ١٣٩ (كلمة بكلمة)", f:"videos/alimran139-wordbyword.mp4", d:15, date:"2026-12-14"},
 {s:"aya", t:"سورة الأحزاب – الآيات ٤١–٤٢", f:"videos/ahzab-33-41-42.mp4", d:18, date:"2026-12-13"},
 {s:"aya", t:"سورة الأنفال – الآية ٤٦", f:"videos/anfal-8-46.mp4", d:20, date:"2026-12-13"},
 {s:"aya", t:"سورة البقرة – الآية ١٥٢", f:"videos/baqara-2-152.mp4", d:16, date:"2026-12-13"},
