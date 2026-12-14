@@ -10,7 +10,6 @@ var SECTIONS = [
   {id:"english", name:"إنجليزي من الألف للياء", note:""}
 ];
 var VIDEOS = [
-{s:"new", p:1, t:"سورة الرعد – الآية ٢٨ (خلفية سما)", f:"videos/raad28-single-sky.mp4", d:20, date:"2026-12-14"},
 {s:"new", p:1, t:"سورة الطلاق – الآية ٣ (كلمة كبيرة)", f:"videos/talaq3-bigword.mp4", d:20, date:"2026-12-14"},
 {s:"new", p:1, t:"سورة العنكبوت – الآية ٦٩ (مع الترجمة)", f:"videos/ankabut69-bilingual.mp4", d:18, date:"2026-12-14"},
 {s:"new", p:1, t:"سورة الضحى (شكل المصحف)", f:"videos/duha-mushaf.mp4", d:20, date:"2026-12-14"},
