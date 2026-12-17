@@ -28,6 +28,10 @@ main{padding:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#000}
 .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:9px}
+.embed{position:relative;aspect-ratio:9/16;background:#000}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.note{font-size:12.5px;color:var(--muted);text-align:center}
+.dl.yt{background:transparent}
 .badge{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:16px;margin-bottom:2px}
 .ttl{font-size:15px;font-weight:600;margin:0;min-height:2.6em}
 .row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12.5px}
@@ -94,14 +98,16 @@ footer{padding:18px 16px 44px;color:var(--muted);font-size:12.5px;border-top:1px
     if(state.sec==="english"){list.sort(function(a,b){return (a.o||0)-(b.o||0)});}else{list.forEach(function(v,i){v._i=i});list.sort(function(a,b){return ((b.p||0)-(a.p||0))||((b.date||"").localeCompare(a.date||""))||(b._i-a._i)});}
     var html="";
     list.forEach(function(v){
-      var name=base(v.f);
+      var name=v.f?base(v.f):"";
+      var media=v.f?'<video src="'+v.f+'" controls preload="metadata" playsinline></video>':'<div class="embed"><iframe src="https://www.youtube.com/embed/'+v.yt+'" title="'+v.t+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
+      var actions=v.f?'<a class="dl" href="'+v.f+'" download="'+name+'.mp4">تنزيل الفيديو</a>':'<div class="note">التنزيل هيتضاف بعدين</div><a class="dl yt" href="https://www.youtube.com/shorts/'+v.yt+'" target="_blank" rel="noopener">شوف على يوتيوب</a>';
       html+='<article class="card">'+
-        '<video src="'+v.f+'" controls preload="metadata" playsinline></video>'+
+        media+
         '<div class="body">'+
         (v.l?'<div class="badge">'+v.l+'</div>':'')+
         '<h2 class="ttl">'+v.t+'</h2>'+
         '<div class="row"><span>'+dur(v.d)+'</span><span>'+(v.date||"")+'</span></div>'+
-        '<a class="dl" href="'+v.f+'" download="'+name+'.mp4">تنزيل الفيديو</a>'+
+        actions+
         '</div></article>';
     });
     grid.innerHTML=html;

@@ -1,13 +1,13 @@
 // لإضافة فيديو جديد: ارفع الملف في videos/ وضيف سطر في آخر القائمة بنفس الشكل.
 // الأحدث بيظهر الأول أوتوماتيك (الترتيب بالتاريخ وبعدين بترتيب السطور من الآخر للأول).
 // p:1 بيخلي الفيديو يظهر قبل كل حاجة (مستعمل في «أشكال جديدة»).
-var LAST_UPDATE = "14 ديسمبر 2026";
+var LAST_UPDATE = "17 ديسمبر 2026";
 var SECTIONS = [
   {id:"new", name:"أشكال جديدة", note:"أشكال جديدة للقرآن"},
   {id:"aya", name:"آية وذكر", note:"ريلز القرآن على تيك توك"},
   {id:"ma3loma", name:"معلومة في ٢٠ ثانية", note:""},
   {id:"oudisia", name:"أوديسيا", note:""},
-  {id:"english", name:"إنجليزي من الألف للياء", note:""}
+  {id:"english", name:"إنجليزي من الألف للياء", note:"٢٦ درس حروف، منشورة على يوتيوب"}
 ];
 var VIDEOS = [
 {s:"new", p:1, t:"سورة الطلاق – الآية ٣ (كلمة كبيرة)", f:"videos/talaq3-bigword.mp4", d:20, date:"2026-12-14"},
@@ -34,5 +34,31 @@ var VIDEOS = [
 {s:"aya", t:"سورة التين – الآية ٨", f:"videos/tain-95-8.mp4", d:16, date:"2026-12-13"},
 {s:"aya", t:"قل لن يصيبنا إلا ما كتب الله لنا — التوبة ٥١", f:"videos/tawbah-9-51.mp4", d:22, date:"2026-12-13"},
 {s:"aya", t:"سورة الزلزلة – الآيات ٧–٨", f:"videos/zilzal-99-7-8.mp4", d:21, date:"2026-12-13"},
-{s:"aya", t:"سورة الرعد — الآية ٢٨ (سما)", f:"videos/raad-13-28-sky.mp4", d:21, date:"2026-12-14"}
+{s:"aya", t:"سورة الرعد — الآية ٢٨ (سما)", f:"videos/raad-13-28-sky.mp4", d:21, date:"2026-12-14"},
+{s:"english", o:1, l:"A", t:"الدرس الأول: حرف A | إنجليزي من A لـ Z", f:"videos/lesson01-letter-a-final.mp4", d:26, date:"2026-12-17"},
+{s:"english", o:2, l:"B", t:"الدرس الثاني: حرف B | إنجليزي من A لـ Z", f:"videos/lesson02-letter-b-final.mp4", d:26, date:"2026-12-17"},
+{s:"english", o:3, l:"C", t:"الدرس الثالث: حرف C | إنجليزي من A لـ Z", f:"videos/lesson03-letter-c-final.mp4", d:28, date:"2026-12-17"},
+{s:"english", o:4, l:"D", t:"الدرس الرابع: حرف D | إنجليزي من A لـ Z", f:"videos/lesson04-letter-d-final.mp4", d:22, date:"2026-12-17"},
+{s:"english", o:5, l:"E", t:"الدرس الخامس: حرف E | إنجليزي من A لـ Z", f:"videos/lesson05-letter-e-final.mp4", d:32, date:"2026-12-17"},
+{s:"english", o:6, l:"F", t:"الدرس السادس: حرف F | إنجليزي من A لـ Z", f:"videos/lesson06-letter-f-final.mp4", d:32, date:"2026-12-17"},
+{s:"english", o:7, l:"G", t:"الدرس السابع: حرف G | إنجليزي من A لـ Z", f:"videos/lesson07-letter-g-final.mp4", d:31, date:"2026-12-17"},
+{s:"english", o:8, l:"H", t:"الدرس الثامن: حرف H | إنجليزي من A لـ Z", f:"videos/lesson08-letter-h-final.mp4", d:28, date:"2026-12-17"},
+{s:"english", o:9, l:"I", t:"الدرس التاسع: حرف I | إنجليزي من A لـ Z", f:"videos/lesson09-letter-i-final.mp4", d:32, date:"2026-12-17"},
+{s:"english", o:10, l:"J", t:"الدرس العاشر: حرف J | إنجليزي من A لـ Z", f:"videos/lesson10-letter-j-final.mp4", d:31, date:"2026-12-17"},
+{s:"english", o:11, l:"K", t:"الدرس الحادي عشر: حرف K | إنجليزي من A لـ Z", yt:"1zDwO-w7eh8", d:32, date:"2026-12-17"},
+{s:"english", o:12, l:"L", t:"الدرس الثاني عشر: حرف L | إنجليزي من A لـ Z", f:"videos/lesson12-letter-l-final.mp4", d:32, date:"2026-12-17"},
+{s:"english", o:13, l:"M", t:"الدرس الثالث عشر: حرف M | إنجليزي من A لـ Z", f:"videos/lesson13-letter-m-final.mp4", d:32, date:"2026-12-17"},
+{s:"english", o:14, l:"N", t:"الدرس الرابع عشر: حرف N | إنجليزي من A لـ Z", f:"videos/lesson14-letter-n-final.mp4", d:34, date:"2026-12-17"},
+{s:"english", o:15, l:"O", t:"الدرس الخامس عشر: حرف O | إنجليزي من A لـ Z", f:"videos/lesson15-letter-o-final.mp4", d:26, date:"2026-12-17"},
+{s:"english", o:16, l:"P", t:"الدرس السادس عشر: حرف P | إنجليزي من A لـ Z", f:"videos/lesson16-letter-p-final.mp4", d:31, date:"2026-12-17"},
+{s:"english", o:17, l:"Q", t:"الدرس السابع عشر: حرف Q | إنجليزي من A لـ Z", f:"videos/lesson17-letter-q-final.mp4", d:30, date:"2026-12-17"},
+{s:"english", o:18, l:"R", t:"الدرس الثامن عشر: حرف R | إنجليزي من A لـ Z", f:"videos/lesson18-letter-r-final.mp4", d:29, date:"2026-12-17"},
+{s:"english", o:19, l:"S", t:"الدرس التاسع عشر: حرف S | إنجليزي من A لـ Z", f:"videos/lesson19-letter-s-final.mp4", d:23, date:"2026-12-17"},
+{s:"english", o:20, l:"T", t:"الدرس العشرون: حرف T | إنجليزي من A لـ Z", f:"videos/lesson20-letter-t-final.mp4", d:22, date:"2026-12-17"},
+{s:"english", o:21, l:"U", t:"الدرس الحادي والعشرون: حرف U | إنجليزي من A لـ Z", f:"videos/lesson21-letter-u-final.mp4", d:33, date:"2026-12-17"},
+{s:"english", o:22, l:"V", t:"الدرس الثاني والعشرون: حرف V | إنجليزي من A لـ Z", f:"videos/lesson22-letter-v-final.mp4", d:36, date:"2026-12-17"},
+{s:"english", o:23, l:"W", t:"الدرس الثالث والعشرون: حرف W | إنجليزي من A لـ Z", f:"videos/lesson23-letter-w-final.mp4", d:36, date:"2026-12-17"},
+{s:"english", o:24, l:"X", t:"الدرس الرابع والعشرون: حرف X | إنجليزي من A لـ Z", f:"videos/lesson24-letter-x-final.mp4", d:33, date:"2026-12-17"},
+{s:"english", o:25, l:"Y", t:"الدرس الخامس والعشرون: حرف Y | إنجليزي من A لـ Z", f:"videos/lesson25-letter-y-final.mp4", d:33, date:"2026-12-17"},
+{s:"english", o:26, l:"Z", t:"الدرس السادس والعشرون: حرف Z | إنجليزي من A لـ Z", f:"videos/lesson26-letter-z-final.mp4", d:32, date:"2026-12-17"}
 ];
