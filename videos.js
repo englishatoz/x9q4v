@@ -6,7 +6,7 @@ var SECTIONS = [
   {id:"new", name:"أشكال جديدة", note:"أشكال جديدة للقرآن"},
   {id:"aya", name:"آية وذكر", note:"ريلز القرآن على تيك توك"},
   {id:"ma3loma", name:"معلومة في ٢٠ ثانية", note:""},
-  {id:"oudisia", name:"أوديسيا", note:""},
+  {id:"oudisia", name:"أوديسيا", note:"", off:true},
   {id:"english", name:"إنجليزي من الألف للياء", note:"٢٦ درس حروف، منشورة على يوتيوب"}
 ];
 var VIDEOS = [

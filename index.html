@@ -85,7 +85,7 @@ footer{padding:18px 16px 44px;color:var(--muted);font-size:12.5px;border-top:1px
   function buildTabs(){
     var html='<button class="tab on" data-sec="all">الكل <span class="c">'+VIDEOS.length+'</span></button>';
     SECTIONS.forEach(function(s){
-      if(count(s.id)===0)return;
+      if(s.off&&count(s.id)===0)return;
       html+='<button class="tab" data-sec="'+s.id+'">'+s.name+' <span class="c">'+count(s.id)+'</span></button>';
     });
     tabsEl.innerHTML=html;
