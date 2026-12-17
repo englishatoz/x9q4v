@@ -70,6 +70,15 @@ footer{padding:18px 16px 44px;color:var(--muted);font-size:12.5px;border-top:1px
       q=document.getElementById("q"),empty=document.getElementById("empty"),
       note=document.getElementById("secnote");
   function pad(n){return n<10?"0"+n:""+n}
+  var AR_MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function arDigits(s){return String(s).replace(/\d/g,function(x){return "٠١٢٣٤٥٦٧٨٩"[x]})}
+  function arDate(s){
+    if(!s)return "";
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if(!m)return s;
+    var d=parseInt(m[3],10),mo=parseInt(m[2],10);
+    return arDigits(d)+" "+(AR_MONTHS[mo-1]||"")+" "+arDigits(m[1]);
+  }
   function dur(s){return Math.floor(s/60)+":"+pad(s%60)}
   function base(p){return p.split("/").pop().replace(/\.mp4$/i,"")}
   function count(id){return VIDEOS.filter(function(v){return v.s===id}).length}
@@ -105,7 +114,7 @@ footer{padding:18px 16px 44px;color:var(--muted);font-size:12.5px;border-top:1px
         '<div class="body">'+
         (v.l?'<div class="badge">'+v.l+'</div>':'')+
         '<h2 class="ttl">'+v.t+'</h2>'+
-        '<div class="row"><span>'+dur(v.d)+'</span><span>'+(v.date||"")+'</span></div>'+
+        '<div class="row"><span>'+dur(v.d)+'</span><span>'+arDate(v.date)+'</span></div>'+
         actions+
         '</div></article>';
     });
