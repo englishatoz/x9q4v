@@ -36,6 +36,8 @@ video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#
 .row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12.5px}
 .dl{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:12px;padding:11px;font-size:15px;font-weight:700;text-decoration:none}
 .dl:active{opacity:.75}
+.morewrap{text-align:center;padding:18px 0 8px}
+.morebtn{display:inline-block;padding:11px 24px;font-weight:600;cursor:pointer}
 .empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:15px}
 .secnote{margin:0 0 12px;color:var(--muted);font-size:13px}
 footer{padding:18px 16px 44px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-top:12px}
@@ -55,6 +57,7 @@ footer{padding:18px 16px 44px;color:var(--muted);font-size:12.5px;border-top:1px
 <main>
   <p class="secnote" id="secnote"></p>
   <div class="grid" id="grid"></div>
+  <div class="morewrap"><button class="tab morebtn" id="more" hidden>عرض المزيد</button></div>
   <div class="empty" id="empty" hidden>مفيش فيديوهات هنا لسه.</div>
 </main>
 <footer>
@@ -65,7 +68,7 @@ footer{padding:18px 16px 44px;color:var(--muted);font-size:12.5px;border-top:1px
 <script>document.write('<script src="videos.js?v='+Date.now()+'"><\/script>');</script>
 <script>
 (function(){
-  var state={sec:"all",q:""};
+  var state={sec:"all",q:"",shown:30};
   var grid=document.getElementById("grid"),tabsEl=document.getElementById("tabs"),
       q=document.getElementById("q"),empty=document.getElementById("empty"),
       note=document.getElementById("secnote");
@@ -92,6 +95,7 @@ footer{padding:18px 16px 44px;color:var(--muted);font-size:12.5px;border-top:1px
     tabsEl.querySelectorAll(".tab").forEach(function(b){
       b.addEventListener("click",function(){
         state.sec=b.getAttribute("data-sec");
+        state.shown=30;
         tabsEl.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
         b.classList.add("on");
         render();
@@ -106,7 +110,8 @@ footer{padding:18px 16px 44px;color:var(--muted);font-size:12.5px;border-top:1px
     });
     if(state.sec==="english"){list.sort(function(a,b){return (a.o||0)-(b.o||0)});}else{list.forEach(function(v,i){v._i=i});list.sort(function(a,b){return ((b.p||0)-(a.p||0))||((b.date||"").localeCompare(a.date||""))||(b._i-a._i)});}
     var html="";
-    list.forEach(function(v){
+    var total=list.length;
+    list.slice(0,state.shown).forEach(function(v){
       var name=v.f?base(v.f):"";
       var media=v.f?'<video src="'+v.f+'" controls preload="metadata" playsinline></video>':'<div class="embed"><iframe src="https://www.youtube.com/embed/'+v.yt+'" title="'+v.t+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
       var actions=v.f?'<a class="dl" href="'+v.f+'" download="'+name+'.mp4">تنزيل الفيديو</a>':'<a class="dl yt" href="https://www.youtube.com/shorts/'+v.yt+'" target="_blank" rel="noopener">شوف على يوتيوب</a>';
@@ -121,13 +126,16 @@ footer{padding:18px 16px 44px;color:var(--muted);font-size:12.5px;border-top:1px
     });
     grid.innerHTML=html;
     empty.hidden=list.length>0;
+    var more=document.getElementById("more");
+    more.hidden=total<=state.shown;
     var s=null;
     if(state.sec!=="all"){SECTIONS.forEach(function(x){if(x.id===state.sec)s=x})}
     note.textContent=s?(s.note||""):"";
     document.getElementById("total").textContent=VIDEOS.length;
     document.getElementById("upd").textContent="آخر تحديث: "+(typeof LAST_UPDATE!=="undefined"?LAST_UPDATE:"");
   }
-  q.addEventListener("input",function(){state.q=q.value.trim();render()});
+  q.addEventListener("input",function(){state.q=q.value.trim();state.shown=30;render()});
+  document.getElementById("more").addEventListener("click",function(){state.shown+=30;render()});
   buildTabs();render();
 })();
 </script>
